@@ -1,0 +1,29 @@
+# Dependencies, build output and local artifacts
+.venv/
+target/
+node_modules/
+__pycache__/
+*.pyc
+*.log
+
+# Model and runtime artifacts supplied by the operator
+*.bin
+*.bin.data
+*.pt
+*.pth
+*.onnx
+*.onnx.data
+*.safetensors
+*.gguf
+*.so
+*.so.*
+*.dylib
+*.dll
+verdict2-dist/model/
+verdict2-dist/lib/
+
+# Local runtime state
+*.sock
+*.jsonl
+.DS_Store
+.build-ov/

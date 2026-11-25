@@ -1,0 +1,31 @@
+{
+  "socket": "/run/user/1000/verdict2-broker.sock",
+  "started_at": "2026-10-14T14:18:39.901Z",
+  "ping": {
+    "id": "g0-ping",
+    "ok": true,
+    "op": "pong",
+    "broker_queue_ms": 16,
+    "broker_total_ms": 35
+  },
+  "ping_wall_ms": 116,
+  "infer": {
+    "id": "bf6b385d-d057-45d3-b353-c79b036f8f58",
+    "ok": true,
+    "choice": 0,
+    "raw_seq_len": 82,
+    "seq_len": 82,
+    "marker_count": 3,
+    "raw_state_len": 19,
+    "state_len": 19,
+    "state_truncated": false,
+    "serialize_ms": 801.086101,
+    "infer_ms": 11353.685685,
+    "latency_ms": 12154.772824,
+    "broker_queue_ms": 127,
+    "broker_total_ms": 12314
+  },
+  "infer_wall_ms": 12320,
+  "chosen_option_id": "run_diff_check",
+  "finished_at": "2026-10-14T14:18:52.344Z"
+}

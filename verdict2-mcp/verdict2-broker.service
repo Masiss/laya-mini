@@ -1,0 +1,25 @@
+[Unit]
+Description=Verdict2 shared local W8 broker (user service template)
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/node %h/.local/share/verdict2/verdict2-broker/broker.mjs
+Environment=V2_SIDECAR=%h/.local/share/verdict2/bin/verdict2
+Environment=V2_MODEL=%h/.local/share/verdict2/model/verdict2-w8.xml
+Environment=V2_TOKENIZER=%h/.local/share/verdict2/model/tokenizer.json
+Environment=V2_FORMULATION=legacy
+Environment=V2_DEVICE=CPU
+Environment=V2_INFERENCE_THREADS=6
+Environment=V2_IDLE_SECONDS=600
+Environment=LD_LIBRARY_PATH=%h/.local/share/verdict2/lib
+UMask=0077
+NoNewPrivileges=yes
+KillMode=control-group
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target
+
+# Template only: installing this unit does not enable or start any capture service.
+# Provide licensed model/tokenizer/OpenVINO artifacts before use.
