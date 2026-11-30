@@ -1,17 +1,18 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import net from 'node:net';
-import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, rm } from 'node:fs/promises';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 
 const bridge = fileURLToPath(new URL('../bridge.mjs', import.meta.url));
 
 test('upgraded SDK preserves the stdio MCP tool contract and bounded validation', { timeout: 15_000 }, async () => {
-  const dir = await mkdtemp(path.join(os.tmpdir(), 'verdict2-mcp-sdk-'));
+  const scratchRoot = path.join(path.dirname(bridge), '.tmp');
+  await mkdir(scratchRoot, { recursive: true });
+  const dir = await mkdtemp(path.join(scratchRoot, 'verdict2-mcp-sdk-'));
   const socketPath = path.join(dir, 'broker.sock');
   const server = net.createServer((socket) => {
     let buffered = '';
