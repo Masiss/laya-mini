@@ -20,6 +20,8 @@ The public README quotes only measurements present in the repository receipts. A
 
 ## Not established
 
+- DEV800 is a project development set, not a blind test or an established public leaderboard. No external/hosted competitor has a verified score on the same 800 records and protocol, so the published 79.0% is not a market-wide ranking.
+- The DEV800 corpus itself is not distributed in this repository; the checked-in artifacts contain benchmark receipts, not the 800 input records.
 - No labeled coding-agent outcome evaluation.
 - No production traffic, canary, rollout or external service.
 - No claim that the model is calibrated, safe for irreversible actions, or a general decision model.

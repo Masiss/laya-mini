@@ -50,11 +50,13 @@ The published runtime uses W8 INT8_ASYM weights with CPU DQ32. The model artifac
 
 Historical measurements on the author's laptop (i7-12700H), reported in `verdict2-sidecar/benchmarks/`, are **observations, not guarantees**:
 
-- DEV800 E2E accuracy: **632/800 (79.0%)** for the W8 Rust path; TEST was not used.
+- DEV800 E2E accuracy: **632/800 (79.0%)** for the W8 Rust path; DEV-set result (TEST was not used).
 - Six-thread CPU incumbent: **0.9593–0.9730 CPU-s/request**, E2E average **204.09–212.25 ms**.
 - Experimental five-thread profile: **0.8006–0.8217 CPU-s/request**, E2E average **183.30–192.94 ms**, p95 **353.27–389.41 ms**, peak RSS about **772 MiB**.
 - RAM-constrained `V2_CACHE_CAP=128`: peak RSS **629,232–630,248 KiB** vs default **732,840–779,316 KiB**, with higher latency; all four runs still scored 632/800.
 - Three synthetic concurrent MCP clients shared one sidecar process: cold queue **263–323 ms**, warm queue **0–52 ms**. This tests transport, not decision quality.
+
+DEV800 is a fixed, project-owned 800-record decision/serialization benchmark and a useful common yardstick for controlled candidate comparisons. Such comparisons require the same records, input contract, option mapping and scoring. No external or hosted competitor has a verified score on this same cohort, so 79.0% is a project baseline—not a market-wide ranking. The DEV800 corpus itself is not distributed in this repository.
 
 The broker loads the model on first request and can release the child after `V2_IDLE_SECONDS`; 600 seconds is an initial policy, not a measured optimum. Compiled-model disk cache and in-process runtime cache are separate mechanisms.
 
